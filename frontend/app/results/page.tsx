@@ -10,6 +10,7 @@ import { HeadphoneCard } from '@/components/results/HeadphoneCard';
 import { SoundProfileChart } from '@/components/results/SoundProfileChart';
 import { ResultsSkeleton } from '@/components/results/ResultsSkeleton';
 import { getRecommendations } from '@/lib/api';
+import { findHeadphoneMatches } from '@/lib/matchingAlgorithm';
 import { useHydration } from '@/hooks/useHydration';
 
 export default function ResultsPage() {
@@ -26,39 +27,83 @@ export default function ResultsPage() {
     }
   }, [isComplete, router]);
 
-  // Load real recommendations from backend API
+  // Load recommendations - try backend API first, fallback to client-side
   useEffect(() => {
     if (!isComplete) return;
 
     setLoading(true);
     const startTime = Date.now();
 
-    // Call backend API for recommendations (much faster than client-side)
-    getRecommendations(preferences)
-      .then((response: any) => {
-        const processingTime = Date.now() - startTime;
+    // Try backend API first (faster with RAG)
+    const backendURL = process.env.NEXT_PUBLIC_API_URL;
 
-        // Backend returns session with matches
-        setSession({
-          id: response.sessionId || 'session-' + Date.now(),
-          status: 'complete',
-          recommendations: response.matches || [],
-          createdAt: response.createdAt || new Date().toISOString(),
-          processingTimeMs: response.processingTimeMs || processingTime,
+    if (backendURL) {
+      getRecommendations(preferences)
+        .then((response: any) => {
+          const processingTime = Date.now() - startTime;
+
+          // Backend returns session with matches
+          setSession({
+            id: response.sessionId || 'session-' + Date.now(),
+            status: 'complete',
+            recommendations: response.matches || response.recommendations || [],
+            createdAt: response.createdAt || new Date().toISOString(),
+            processingTimeMs: response.processingTimeMs || processingTime,
+          });
+          setIsInitialLoad(false);
+        })
+        .catch((backendError) => {
+          console.warn('Backend API unavailable, falling back to client-side matching:', backendError);
+
+          // Fallback to client-side algorithm
+          findHeadphoneMatches(preferences)
+            .then((matches) => {
+              const processingTime = Date.now() - startTime;
+              setSession({
+                id: 'session-' + Date.now(),
+                status: 'complete',
+                recommendations: matches,
+                createdAt: new Date().toISOString(),
+                processingTimeMs: processingTime,
+              });
+              setIsInitialLoad(false);
+            })
+            .catch((clientError) => {
+              console.error('Both backend and client-side matching failed:', clientError);
+              setSession({
+                id: 'session-' + Date.now(),
+                status: 'error',
+                recommendations: [],
+                createdAt: new Date().toISOString(),
+              });
+              setIsInitialLoad(false);
+            });
         });
-        setIsInitialLoad(false);
-      })
-      .catch((error) => {
-        console.error('Error getting recommendations:', error);
-        // Fallback to empty recommendations on error
-        setSession({
-          id: 'session-' + Date.now(),
-          status: 'error',
-          recommendations: [],
-          createdAt: new Date().toISOString(),
+    } else {
+      // No backend URL configured, use client-side directly
+      findHeadphoneMatches(preferences)
+        .then((matches) => {
+          const processingTime = Date.now() - startTime;
+          setSession({
+            id: 'session-' + Date.now(),
+            status: 'complete',
+            recommendations: matches,
+            createdAt: new Date().toISOString(),
+            processingTimeMs: processingTime,
+          });
+          setIsInitialLoad(false);
+        })
+        .catch((error) => {
+          console.error('Client-side matching failed:', error);
+          setSession({
+            id: 'session-' + Date.now(),
+            status: 'error',
+            recommendations: [],
+            createdAt: new Date().toISOString(),
+          });
+          setIsInitialLoad(false);
         });
-        setIsInitialLoad(false);
-      });
+    }
   }, [isComplete, preferences, setSession, setLoading]);
 
   const recommendations = session?.recommendations ?? [];

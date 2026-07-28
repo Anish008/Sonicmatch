@@ -52,10 +52,17 @@ async function fetchAPI<T>(
  * This calls the backend RAG-enhanced recommendation engine
  */
 export async function getRecommendations(preferences: any) {
-  return fetchAPI('/recommend', {
-    method: 'POST',
-    body: JSON.stringify({ preferences }),
-  });
+  try {
+    const response = await fetchAPI('/recommend', {
+      method: 'POST',
+      body: JSON.stringify({ preferences }),
+    });
+    console.log('Backend API response:', response);
+    return response;
+  } catch (error) {
+    console.error('Backend API error:', error);
+    throw error;
+  }
 }
 
 /**
