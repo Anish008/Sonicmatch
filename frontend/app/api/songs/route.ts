@@ -4,6 +4,9 @@ import path from 'path';
 import { parseCSV } from '@/lib/csvParser';
 import { SpotifySongData } from '@/types/data';
 
+// Force dynamic - this route uses request.url for query params
+export const dynamic = 'force-dynamic';
+
 // Cache the parsed songs data to avoid re-reading massive CSV on every request
 let cachedSongs: SpotifySongData[] | null = null;
 let cacheTimestamp: number | null = null;
