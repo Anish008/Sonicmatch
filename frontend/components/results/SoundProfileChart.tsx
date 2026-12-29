@@ -100,8 +100,8 @@ export function SoundProfileChart({
         fill="url(#radarGradient)"
         stroke="#FF2D55"
         strokeWidth="2"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 1 }}
+        initial={{ pathLength: 0, opacity: 0 } as any}
+        animate={{ pathLength: 1, opacity: 1 } as any}
         transition={{ duration: 1, ease: 'easeOut' }}
       />
 

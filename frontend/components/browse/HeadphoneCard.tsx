@@ -103,8 +103,8 @@ export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps)
                   stroke="url(#gradient)"
                   strokeWidth="4"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: matchScore / 100 }}
+                  initial={{ pathLength: 0 } as any}
+                  animate={{ pathLength: matchScore / 100 } as any}
                   transition={{ duration: 1, delay: index * 0.05 + 0.3 }}
                   style={{
                     strokeDasharray: 1,

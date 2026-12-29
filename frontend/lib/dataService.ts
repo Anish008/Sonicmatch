@@ -53,11 +53,14 @@ export async function filterHeadphonesByUseCase(useCase: string): Promise<Headph
 }
 
 export async function getSongsByGenre(genre: string): Promise<SpotifySongData[]> {
-  const songs = await loadSongs();
-  return songs.filter(s =>
-    s.playlist_genre.toLowerCase().includes(genre.toLowerCase()) ||
-    s.playlist_subgenre.toLowerCase().includes(genre.toLowerCase())
-  );
+  try {
+    const response = await fetch(`/api/songs?genre=${encodeURIComponent(genre)}`);
+    const data = await response.json();
+    return data.songs || [];
+  } catch (error) {
+    console.error('Error loading songs by genre:', error);
+    return [];
+  }
 }
 
 export async function getSongsByArtist(artist: string): Promise<SpotifySongData[]> {

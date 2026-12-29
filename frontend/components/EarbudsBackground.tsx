@@ -114,7 +114,6 @@ export default function EarbudsBackground() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
-      {/* @ts-expect-error - monorepo @types/react version mismatch */}
       <Canvas
         frameloop="demand"
         dpr={[1, 1.5]}
@@ -125,11 +124,8 @@ export default function EarbudsBackground() {
         <Suspense fallback={null}>
           <EarbudsCase />
 <Environment resolution={256} frames={1}>
-            {/* @ts-expect-error - monorepo @types/react version mismatch */}
             <Lightformer intensity={isLight ? 1 : 2} position={[0, 5, 2]} scale={[8, 3, 1]} rotation-x={Math.PI / 2} />
-            {/* @ts-expect-error - monorepo @types/react version mismatch */}
             <Lightformer intensity={isLight ? 0.6 : 1.2} position={[5, 1, 4]} scale={[3, 6, 1]} target={[0, 0, 0]} />
-            {/* @ts-expect-error - monorepo @types/react version mismatch */}
             <Lightformer intensity={isLight ? 0.3 : 0.6} position={[-5, 0, 4]} scale={[3, 6, 1]} target={[0, 0, 0]} />
           </Environment>
         </Suspense>

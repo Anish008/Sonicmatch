@@ -9,13 +9,16 @@ let cachedSongs: SpotifySongData[] | null = null;
 let cacheTimestamp: number | null = null;
 const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes (songs data rarely changes)
 
+// ponytail: 8MB CSV, limit to 500 songs per response to stay under Vercel's 4MB limit
+const MAX_RESPONSE_SONGS = 500;
+
 async function loadSongs(): Promise<SpotifySongData[]> {
   // Return cached data if still valid
   if (cachedSongs && cacheTimestamp && Date.now() - cacheTimestamp < CACHE_DURATION) {
     return cachedSongs;
   }
 
-  // Load and parse CSV (this is expensive for large files!)
+  // Load and parse CSV
   const filePath = path.join(process.cwd(), 'public', 'data', 'spotify_songs.csv');
   const fileContent = await fs.readFile(filePath, 'utf-8');
   const allSongs = parseCSV<SpotifySongData>(fileContent);
@@ -41,12 +44,22 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const artist = searchParams.get('artist');
     const artists = searchParams.get('artists')?.split(',');
+    const genre = searchParams.get('genre');
     const search = searchParams.get('search');
     const limitParam = searchParams.get('limit');
-    const limit = limitParam ? parseInt(limitParam, 10) : undefined;
+    const limit = limitParam ? parseInt(limitParam, 10) : MAX_RESPONSE_SONGS;
 
     // Load from cache
     let songs = await loadSongs();
+
+    // Filter by genre if provided
+    if (genre) {
+      const genreLower = genre.toLowerCase();
+      songs = songs.filter(s =>
+        (s.playlist_genre && s.playlist_genre.toLowerCase().includes(genreLower)) ||
+        (s.playlist_subgenre && s.playlist_subgenre.toLowerCase().includes(genreLower))
+      );
+    }
 
     // Filter by artist if provided
     if (artist) {
@@ -71,12 +84,18 @@ export async function GET(request: Request) {
       );
     }
 
-    // Apply limit if provided
-    if (limit && limit > 0) {
-      songs = songs.slice(0, limit);
-    }
+    // Always enforce limit to stay under Vercel's 4MB response limit
+    const cappedLimit = Math.min(limit, MAX_RESPONSE_SONGS);
+    songs = songs.slice(0, cappedLimit);
 
-    return NextResponse.json({ songs, count: songs.length });
+    return NextResponse.json(
+      { songs, count: songs.length },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    );
   } catch (error) {
     console.error('Error loading songs:', error);
     return NextResponse.json(
