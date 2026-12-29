@@ -11,6 +11,7 @@ import { SmoothScroll } from '@/components/SmoothScroll';
 import { EarbudsScene } from '@/components/3d/EarbudsScene';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { RevealLayer } from '@/components/RevealLayer';
 
 export default function EnhancedLandingPage() {
   return (
@@ -68,7 +69,8 @@ export default function EnhancedLandingPage() {
                 </p>
                 <Link href="/wizard">
                   <motion.button
-                    className="magnetic px-10 py-5 rounded-2xl font-semibold text-fluid-base"
+                    data-reveal="lime"
+                    className="magnetic relative px-10 py-5 rounded-2xl font-semibold text-fluid-base"
                     style={{
                       backgroundColor: 'var(--btn-primary-bg)',
                       color: 'var(--btn-primary-text)',
@@ -95,6 +97,25 @@ export default function EnhancedLandingPage() {
                         <path d="m12 5 7 7-7 7" />
                       </svg>
                     </span>
+                    <RevealLayer>
+                      <span className="flex items-center gap-3">
+                        Get Started - It&apos;s Free
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </span>
+                    </RevealLayer>
                   </motion.button>
                 </Link>
               </motion.div>

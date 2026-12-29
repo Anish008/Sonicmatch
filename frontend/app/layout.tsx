@@ -3,7 +3,9 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import { Providers } from './providers';
 import '@/styles/globals.css';
 import '@/styles/themes.css';
+import '@/components/sonic-cursor.css';
 import 'lenis/dist/lenis.css';
+import SonicCursor from '@/components/SonicCursor';
 
 // Custom fonts - using Google Fonts as fallback
 const clashDisplay = Space_Grotesk({
@@ -82,6 +84,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-sonic-black text-white font-body antialiased">
+        <SonicCursor />
         <Providers>
           {children}
         </Providers>

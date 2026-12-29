@@ -45,12 +45,6 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #FFFFFF;
   --btn-secondary-border: rgba(255, 255, 255, 0.2);
-
-  /* Custom cursor - visible over white 3D model */
-  --cursor-dot: #ACFF46;
-  --cursor-ring: rgba(172, 255, 70, 0.8);
-  --cursor-fill: transparent;
-  --cursor-outline: rgba(0, 0, 0, 0.3);
 }
 
 /* Light Theme */
@@ -95,12 +89,6 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #0A0A0B;
   --btn-secondary-border: rgba(0, 0, 0, 0.2);
-
-  /* Custom cursor - visible over white background */
-  --cursor-dot: #FF2D55;
-  --cursor-ring: rgba(255, 45, 85, 0.8);
-  --cursor-fill: transparent;
-  --cursor-outline: rgba(255, 255, 255, 0.5);
 }
 
 /* Lime Theme */
@@ -145,12 +133,6 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #FFFFFF;
   --btn-secondary-border: rgba(172, 255, 70, 0.3);
-
-  /* Custom cursor - lime accent */
-  --cursor-dot: #ACFF46;
-  --cursor-ring: rgba(172, 255, 70, 0.8);
-  --cursor-fill: transparent;
-  --cursor-outline: rgba(0, 0, 0, 0.3);
 }
 
 /* ============================================

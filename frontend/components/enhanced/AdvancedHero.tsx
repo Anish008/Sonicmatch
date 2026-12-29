@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { gsap } from 'gsap';
 import Link from 'next/link';
 import { SplitText } from '@/components/animations/SplitText';
+import { RevealLayer } from '@/components/RevealLayer';
 
 // Nav height + padding
 const NAV_CLEARANCE = 'pt-24 md:pt-28';
@@ -151,8 +152,9 @@ export function AdvancedHero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href="/wizard">
             <motion.button
+              data-reveal="lime"
               className="hero-cta magnetic group relative px-8 py-4 rounded-2xl font-semibold text-fluid-base
-                         overflow-hidden opacity-0"
+                         opacity-0"
               style={{
                 backgroundColor: 'var(--btn-primary-bg)',
                 color: 'var(--btn-primary-text)',
@@ -161,11 +163,6 @@ export function AdvancedHero() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
             >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
-                animate={{ translateX: ['-100%', '200%'] }}
-                transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
-              />
               <span className="relative flex items-center gap-2">
                 Start Matching
                 <svg
@@ -184,6 +181,25 @@ export function AdvancedHero() {
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </span>
+              <RevealLayer>
+                <span className="flex items-center gap-2">
+                  Start Matching
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </RevealLayer>
             </motion.button>
           </Link>
 

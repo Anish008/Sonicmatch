@@ -1,0 +1,59 @@
+:root {
+  --sonic-lime: #ACFF46;
+  --sonic-pink: #FF2D55;
+  --sonic-ink: #0A0A0B;
+  --cursor-color: var(--sonic-lime);
+}
+
+/* Cursor */
+.sonic-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+}
+.sonic-cursor-on .sonic-cursor { opacity: 1; }
+.sonic-cursor-on:not(.sonic-cursor-text),
+.sonic-cursor-on:not(.sonic-cursor-text) * { cursor: none !important; }
+.sonic-cursor-text .sonic-cursor { opacity: 0; }
+
+.sonic-cursor-dot,
+.sonic-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+.sonic-cursor-dot {
+  background: var(--cursor-color, var(--sonic-lime));
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+.sonic-cursor-ring {
+  border: 1.5px solid var(--cursor-color, var(--sonic-lime));
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+/* On a button, the revealed colour is the circle */
+.sonic-cursor-reveal .sonic-cursor-dot { opacity: 0; }
+.sonic-cursor-reveal .sonic-cursor-ring { border-color: transparent; box-shadow: none; }
+
+/* Colour reveal */
+[data-reveal] { position: relative; }
+.reveal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  padding: inherit;
+  border-radius: inherit;
+  color: var(--sonic-ink);
+  pointer-events: none;
+  clip-path: circle(var(--reveal-r, 0px) at var(--reveal-x, 50%) var(--reveal-y, 50%));
+}
+[data-reveal='lime'] > .reveal-layer { background: var(--sonic-pink); }
+[data-reveal='pink'] > .reveal-layer { background: var(--sonic-lime); }

@@ -13,6 +13,7 @@ import { UseCaseStep } from '@/components/wizard/steps/UseCaseStep';
 import { BudgetStep } from '@/components/wizard/steps/BudgetStep';
 import { FeaturesStep } from '@/components/wizard/steps/FeaturesStep';
 import { useHydration } from '@/hooks/useHydration';
+import { RevealLayer } from '@/components/RevealLayer';
 
 const stepVariants = {
   enter: (direction: number) => ({
@@ -129,7 +130,7 @@ export default function WizardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-sonic-black relative overflow-hidden">
+    <div className="min-h-screen bg-sonic-black relative overflow-hidden" style={{ '--cursor-color': 'var(--sonic-pink)' } as React.CSSProperties}>
       {/* Background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div 
@@ -257,9 +258,10 @@ export default function WizardPage() {
             <motion.button
               onClick={handleContinue}
               disabled={!canProceed}
-              className="group flex items-center gap-2 px-8 py-3 rounded-xl
+              data-reveal="pink"
+              className="group relative flex items-center gap-2 px-8 py-3 rounded-xl
                          font-semibold
-                         bg-gradient-to-r from-sonic-pink to-sonic-red
+                         bg-sonic-pink
                          text-white shadow-lg shadow-sonic-pink/20
                          disabled:opacity-50 disabled:cursor-not-allowed
                          transition-all"
@@ -292,6 +294,31 @@ export default function WizardPage() {
                   </>
                 )}
               </motion.svg>
+              <RevealLayer>
+                <span className="flex items-center gap-2">
+                  {currentStep === totalSteps - 1 ? 'Find My Match' : 'Continue'}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {currentStep === totalSteps - 1 ? (
+                      <path d="m9 18 6-6-6-6" />
+                    ) : (
+                      <>
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </>
+                    )}
+                  </svg>
+                </span>
+              </RevealLayer>
             </motion.button>
           </div>
         </div>
