@@ -10,6 +10,7 @@ import { HeadphoneData } from '@/types/data';
 import { useHydration } from '@/hooks/useHydration';
 import { HeadphoneImage } from '@/components/HeadphoneImage';
 import { RevealLayer } from '@/components/RevealLayer';
+import { useReviewScores } from '@/hooks/useReviewScores';
 
 export default function ComparePage() {
   const router = useRouter();
@@ -41,6 +42,13 @@ export default function ComparePage() {
 
   // Use either recommendation items or browse headphones
   const headphonesToCompare = compareItems.length > 0 ? compareItems.map(item => item.headphone) : browseHeadphones;
+
+  // Fetch review scores
+  const headphoneIds = useMemo(() =>
+    headphonesToCompare.map((hp: any) => String(hp.id || hp.headphone_id)),
+    [headphonesToCompare]
+  );
+  const { reviews } = useReviewScores(headphoneIds);
 
   const comparisonCategories = useMemo(() => [
     { key: 'price', label: 'Price', format: (hp: any) => `$${hp.price || hp.priceUsd}` },
@@ -240,13 +248,32 @@ export default function ComparePage() {
                   </tr>
                 ))}
 
+                {/* Review Score */}
+                <tr className="border-t border-white/5">
+                  <td className="p-4 text-white/40">Review Score</td>
+                  {headphonesToCompare.map((hp: any) => {
+                    const hpId = String(hp.id || hp.headphone_id);
+                    const reviewData = reviews[hpId];
+                    return (
+                      <td key={hpId} className="p-4 text-center">
+                        {reviewData?.score !== null && reviewData?.score !== undefined ? (
+                          <span className="text-sonic-pink font-bold">{reviewData.score}/100</span>
+                        ) : (
+                          <span className="text-white/30">-</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+
                 {/* User Rating */}
                 <tr className="border-t border-white/5">
                   <td className="p-4 text-white/40">User Rating</td>
                   {headphonesToCompare.map((hp: any) => {
                     const hpId = hp.id || hp.headphone_id?.toString();
                     const rating = hp.user_rating || 0;
-                    const reviews = hp.user_reviews || 0;
+                    const reviewData = reviews[String(hpId)];
+                    const reviewCount = reviewData?.totalReviews || hp.user_reviews || 0;
                     return (
                       <td key={hpId} className="p-4 text-center text-white">
                         <div className="flex items-center justify-center gap-1">
@@ -254,7 +281,7 @@ export default function ComparePage() {
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                           </svg>
                           <span>{rating.toFixed(1)}</span>
-                          <span className="text-white/40 text-xs">({reviews})</span>
+                          <span className="text-white/40 text-xs">({reviewCount.toLocaleString()})</span>
                         </div>
                       </td>
                     );

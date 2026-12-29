@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { HeadphoneData, SOUND_PROFILE_MAP } from '@/types/data';
 import { useRecommendationsStore } from '@/stores';
 import { HeadphoneImage } from '@/components/HeadphoneImage';
+import { useReviewScore } from '@/hooks/useReviewScores';
 
 interface HeadphoneCardProps {
   headphone: HeadphoneData;
@@ -15,6 +16,7 @@ interface HeadphoneCardProps {
 export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const { compareList, addToCompare, removeFromCompare } = useRecommendationsStore();
+  const { score: reviewScore, totalReviews } = useReviewScore(headphone.headphone_id);
 
   const isInCompareList = compareList.includes(headphone.headphone_id.toString());
 
@@ -167,12 +169,20 @@ export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps)
             <div>
               <p className="text-2xl font-bold text-white">${headphone.price}</p>
             </div>
-            <div className="flex items-center gap-1">
-              <svg className="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-              <span className="text-white/60 text-sm font-medium">{headphone.user_rating.toFixed(1)}</span>
-              <span className="text-white/30 text-xs ml-1">({headphone.user_reviews})</span>
+            <div className="flex items-center gap-3">
+              {reviewScore !== null && (
+                <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-sonic-pink/10 border border-sonic-pink/20">
+                  <span className="text-sonic-pink text-sm font-bold">{reviewScore}</span>
+                  <span className="text-white/40 text-xs">/100</span>
+                </div>
+              )}
+              <div className="flex items-center gap-1">
+                <svg className="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                <span className="text-white/60 text-sm font-medium">{headphone.user_rating.toFixed(1)}</span>
+                <span className="text-white/30 text-xs">({totalReviews || headphone.user_reviews})</span>
+              </div>
             </div>
           </div>
         </div>

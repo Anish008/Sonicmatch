@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { HeadphoneData, SOUND_PROFILE_MAP } from '@/types/data';
 import { HeadphoneImage } from '@/components/HeadphoneImage';
+import { useReviewScore } from '@/hooks/useReviewScores';
 
 interface HeadphoneDetailsProps {
   headphone: HeadphoneData | null;
@@ -10,6 +11,8 @@ interface HeadphoneDetailsProps {
 }
 
 export function HeadphoneDetails({ headphone, onClose }: HeadphoneDetailsProps) {
+  const { score: reviewScore, totalReviews, sources } = useReviewScore(headphone?.headphone_id ?? '');
+
   if (!headphone) return null;
 
   const soundProfile = SOUND_PROFILE_MAP[headphone.sound_profile] || { bass: 0.5, mids: 0.5, treble: 0.5 };
@@ -70,21 +73,46 @@ export function HeadphoneDetails({ headphone, onClose }: HeadphoneDetailsProps) 
             </div>
 
             {/* Price & Rating */}
-            <div className="flex items-center justify-between p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div>
-                <p className="text-white/60 text-sm mb-1">Price</p>
-                <p className="text-4xl font-bold text-white">${headphone.price}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-white/60 text-sm mb-1">User Rating</p>
-                <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                  <span className="text-2xl font-bold text-white">{headphone.user_rating.toFixed(1)}</span>
-                  <span className="text-white/40 text-sm">({headphone.user_reviews} reviews)</span>
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-white/60 text-sm mb-1">Price</p>
+                  <p className="text-4xl font-bold text-white">${headphone.price}</p>
                 </div>
+                {reviewScore !== null && (
+                  <div className="text-right">
+                    <p className="text-white/60 text-sm mb-1">Review Score</p>
+                    <div className="flex items-center gap-2">
+                      <span className="text-3xl font-bold text-sonic-pink">{reviewScore}</span>
+                      <span className="text-white/40 text-sm">/100</span>
+                    </div>
+                    <p className="text-white/30 text-xs">{totalReviews.toLocaleString()} reviews</p>
+                  </div>
+                )}
               </div>
+              {sources.length > 0 && (
+                <div className="pt-4 border-t border-white/10">
+                  <p className="text-white/40 text-xs mb-2">Rating data as received from Best Buy</p>
+                  {sources.map((s, i) => (
+                    <a
+                      key={i}
+                      href={s.productUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between text-sm hover:bg-white/5 p-2 rounded -mx-2"
+                    >
+                      <span className="text-white/60">Best Buy</span>
+                      <span className="flex items-center gap-1">
+                        <svg className="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                        <span className="text-white">{s.rating.toFixed(1)}</span>
+                        <span className="text-white/40">({s.reviewCount.toLocaleString()})</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Sound Profile */}

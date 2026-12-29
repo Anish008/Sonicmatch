@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { HeadphoneMatch } from '@/stores';
 import { HeadphoneImage } from '@/components/HeadphoneImage';
 import { Citations } from './Citations';
+import { useReviewScore } from '@/hooks/useReviewScores';
 
 interface HeadphoneCardProps {
   match: HeadphoneMatch;
@@ -16,6 +17,7 @@ interface HeadphoneCardProps {
 export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = false, isInCompare = false, onCompareToggle }: HeadphoneCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const { headphone, scores, explanation, matchHighlights, personalizedPros, personalizedCons, citations } = match;
+  const { score: reviewScore, totalReviews } = useReviewScore(headphone.id);
 
   const overallScore = useMemo(() => Math.round(scores.overall * 100), [scores.overall]);
 
@@ -119,6 +121,11 @@ export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = fa
               <span className="px-2 py-1 text-xs rounded-full bg-sonic-pink/20 text-sonic-pink">
                 {headphone.soundSignature}
               </span>
+              {reviewScore !== null && (
+                <span className="px-2 py-1 text-xs rounded-full bg-sonic-lime/20 text-sonic-lime font-medium">
+                  {reviewScore}/100 ({totalReviews.toLocaleString()} reviews)
+                </span>
+              )}
             </div>
 
             {/* Match highlights */}
