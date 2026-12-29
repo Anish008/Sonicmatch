@@ -17,30 +17,32 @@ export function Navigation({ minimal = false }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    const threshold = 40;
+    let wasScrolled = window.scrollY > threshold;
+    setIsScrolled(wasScrolled);
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const nowScrolled = window.scrollY > threshold;
+      if (nowScrolled !== wasScrolled) {
+        wasScrolled = nowScrolled;
+        setIsScrolled(nowScrolled);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
       <motion.header
-        className={`
-          fixed top-0 left-0 right-0 z-50 px-6 py-4
-          transition-all duration-300
-          ${isScrolled ? 'backdrop-blur-xl' : ''}
-        `}
-        style={{
-          backgroundColor: isScrolled ? 'var(--bg-primary)' : 'transparent',
-          borderBottom: isScrolled ? '1px solid var(--border-secondary)' : 'none',
-        }}
+        className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
+        data-scrolled={isScrolled ? 'true' : 'false'}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <nav className="max-w-7xl mx-auto flex items-center justify-between">
+        <div aria-hidden className="header-glass" />
+        <nav className="max-w-7xl mx-auto flex items-center justify-between relative">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <motion.div
@@ -129,8 +131,8 @@ export function Navigation({ minimal = false }: NavigationProps) {
             data-lenis-prevent
           >
             <div
-              className="absolute inset-0 backdrop-blur-xl"
-              style={{ backgroundColor: 'var(--bg-primary)', opacity: 0.95 }}
+              className="absolute inset-0"
+              style={{ backgroundColor: 'var(--bg-primary)' }}
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.nav
@@ -165,7 +167,7 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
     <Link
       href={href}
       className="relative text-sm font-medium transition-colors"
-      style={{ color: active ? 'var(--text-primary)' : 'var(--text-tertiary)' }}
+      style={{ color: active ? 'var(--text-primary)' : 'var(--text-secondary)' }}
     >
       {children}
       {active && (

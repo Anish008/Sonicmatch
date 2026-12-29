@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import { Providers } from './providers';
 import '@/styles/globals.css';
 import '@/styles/themes.css';
+import '@/components/header-glass.css';
 import '@/components/sonic-cursor.css';
 import 'lenis/dist/lenis.css';
 import SonicCursor from '@/components/SonicCursor';

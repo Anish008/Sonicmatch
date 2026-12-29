@@ -45,6 +45,9 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #FFFFFF;
   --btn-secondary-border: rgba(255, 255, 255, 0.2);
+
+  /* Header glass tint (RGB values for use with rgb()) */
+  --header-tint: 10 10 11;
 }
 
 /* Light Theme */
@@ -89,6 +92,9 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #0A0A0B;
   --btn-secondary-border: rgba(0, 0, 0, 0.2);
+
+  /* Header glass tint (RGB values for use with rgb()) */
+  --header-tint: 255 255 255;
 }
 
 /* Lime Theme */
@@ -133,6 +139,9 @@
   --btn-secondary-bg: transparent;
   --btn-secondary-text: #FFFFFF;
   --btn-secondary-border: rgba(172, 255, 70, 0.3);
+
+  /* Header glass tint (RGB values for use with rgb()) */
+  --header-tint: 10 10 11;
 }
 
 /* ============================================
