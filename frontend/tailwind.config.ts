@@ -7,6 +7,15 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    screens: {
+      'sm': '640px',
+      'md': '768px',
+      'lg': '1024px',
+      'xl': '1280px',
+      '2xl': '1536px',
+      // Height-based media query for scroll indicator
+      'tall': { 'raw': '(min-height: 700px)' },
+    },
     extend: {
       colors: {
         // Primary brand colors
@@ -30,6 +39,7 @@ const config: Config = {
         'sonic-red': '#FF4566',
         'sonic-coral': '#FF6B8A',
         'sonic-magenta': '#E91E63',
+        'sonic-lime': '#ACFF46',
         // Semantic colors
         'sonic-success': '#10B981',
         'sonic-warning': '#F59E0B',
@@ -42,7 +52,21 @@ const config: Config = {
         mono: ['var(--font-jetbrains)', 'monospace'],
       },
       fontSize: {
+        // Fluid typography with clamp()
         '2xs': ['0.625rem', { lineHeight: '0.875rem' }],
+        'fluid-xs': ['clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem)', { lineHeight: '1.5' }],
+        'fluid-sm': ['clamp(0.875rem, 0.8rem + 0.375vw, 1rem)', { lineHeight: '1.5' }],
+        'fluid-base': ['clamp(1rem, 0.9rem + 0.5vw, 1.125rem)', { lineHeight: '1.6' }],
+        'fluid-lg': ['clamp(1.125rem, 1rem + 0.625vw, 1.25rem)', { lineHeight: '1.6' }],
+        'fluid-xl': ['clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)', { lineHeight: '1.4' }],
+        'fluid-2xl': ['clamp(1.5rem, 1.3rem + 1vw, 1.875rem)', { lineHeight: '1.3' }],
+        'fluid-3xl': ['clamp(1.875rem, 1.6rem + 1.375vw, 2.25rem)', { lineHeight: '1.2' }],
+        'fluid-4xl': ['clamp(2.25rem, 1.9rem + 1.75vw, 3rem)', { lineHeight: '1.1' }],
+        'fluid-5xl': ['clamp(3rem, 2.5rem + 2.5vw, 4rem)', { lineHeight: '1' }],
+        'fluid-6xl': ['clamp(3.75rem, 3rem + 3.75vw, 5.5rem)', { lineHeight: '1' }],
+        'fluid-7xl': ['clamp(4.5rem, 3.5rem + 5vw, 7rem)', { lineHeight: '0.9' }],
+        'fluid-8xl': ['clamp(6rem, 4.5rem + 7.5vw, 9rem)', { lineHeight: '0.9' }],
+        'fluid-9xl': ['clamp(8rem, 6rem + 10vw, 12rem)', { lineHeight: '0.85' }],
         '10xl': ['10rem', { lineHeight: '1' }],
         '11xl': ['12rem', { lineHeight: '1' }],
       },
@@ -76,6 +100,8 @@ const config: Config = {
         'scale-in': 'scale-in 0.3s ease-out',
         'spin-slow': 'spin 8s linear infinite',
         'bounce-subtle': 'bounce-subtle 2s ease-in-out infinite',
+        'reveal': 'reveal 1.2s cubic-bezier(0.65, 0.05, 0, 1)',
+        'clip-reveal': 'clip-reveal 0.75s cubic-bezier(0.65, 0.05, 0, 1)',
       },
       keyframes: {
         'gradient-x': {
@@ -124,77 +150,41 @@ const config: Config = {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-5px)' },
         },
+        reveal: {
+          '0%': { 
+            clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)',
+            transform: 'translateX(-20px)',
+          },
+          '100%': { 
+            clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+            transform: 'translateX(0)',
+          },
+        },
+        'clip-reveal': {
+          '0%': { clipPath: 'polygon(0 -2%, 0 94%, 100% 94%, 100% -2%)' },
+          '100%': { clipPath: 'polygon(0 0, 0 100%, 100% 100%, 100% 0)' },
+        },
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'noise': `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-      },
-      backdropBlur: {
-        xs: '2px',
       },
       transitionTimingFunction: {
-        'bounce-in': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        'expo-out': 'cubic-bezier(0.19, 1, 0.22, 1)',
+        'lando': 'cubic-bezier(0.65, 0.05, 0, 1)',
         'smooth-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'bounce-in': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
       },
       transitionDuration: {
         '400': '400ms',
         '600': '600ms',
+        '750': '750ms',
         '800': '800ms',
         '900': '900ms',
       },
     },
   },
-  plugins: [
-    // Custom plugin for glass morphism utilities
-    function({ addUtilities }: { addUtilities: Function }) {
-      addUtilities({
-        '.glass': {
-          background: 'rgba(255, 255, 255, 0.05)',
-          backdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-        },
-        '.glass-dark': {
-          background: 'rgba(0, 0, 0, 0.3)',
-          backdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
-        },
-        '.glass-pink': {
-          background: 'rgba(255, 45, 85, 0.1)',
-          backdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 45, 85, 0.2)',
-        },
-        '.text-gradient-pink': {
-          background: 'linear-gradient(135deg, #FF2D55 0%, #FF6B8A 100%)',
-          '-webkit-background-clip': 'text',
-          '-webkit-text-fill-color': 'transparent',
-          'background-clip': 'text',
-        },
-        '.scrollbar-hide': {
-          '-ms-overflow-style': 'none',
-          'scrollbar-width': 'none',
-          '&::-webkit-scrollbar': {
-            display: 'none',
-          },
-        },
-        '.scrollbar-thin': {
-          'scrollbar-width': 'thin',
-          'scrollbar-color': 'rgba(255, 255, 255, 0.2) transparent',
-          '&::-webkit-scrollbar': {
-            width: '6px',
-            height: '6px',
-          },
-          '&::-webkit-scrollbar-track': {
-            background: 'transparent',
-          },
-          '&::-webkit-scrollbar-thumb': {
-            background: 'rgba(255, 255, 255, 0.2)',
-            borderRadius: '3px',
-          },
-        },
-      });
-    },
-  ],
+  plugins: [],
 };
 
 export default config;

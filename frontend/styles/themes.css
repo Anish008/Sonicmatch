@@ -1,0 +1,264 @@
+/* ============================================
+   Theme System - Dark, Light, Lime
+   ============================================ */
+
+/* Dark Theme (Default) */
+:root,
+[data-theme="dark"],
+.dark {
+  --bg-primary: #0A0A0B;
+  --bg-secondary: #111113;
+  --bg-tertiary: #18181B;
+  --bg-surface: #1a1a1d;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  --accent-primary: #FF2D55;
+  --accent-secondary: #FF6B8A;
+  --accent-lime: #ACFF46;
+  --accent-on-accent: #0A0A0B;
+
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.05);
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  --glow-color: rgba(172, 255, 70, 0.4);
+  --glow-strength: 0.4;
+
+  /* Gradient text colors */
+  --gradient-lime-from: #ACFF46;
+  --gradient-lime-to: #7FFF00;
+  --gradient-pink-from: #FF2D55;
+  --gradient-pink-to: #FF6B8A;
+
+  /* Button colors - unified */
+  --btn-primary-bg: #ACFF46;
+  --btn-primary-text: #0A0A0B;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #FFFFFF;
+  --btn-secondary-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Light Theme */
+[data-theme="light"],
+.light {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F4F4F5;
+  --bg-surface: #FFFFFF;
+
+  --text-primary: #0A0A0B;
+  --text-secondary: rgba(10, 10, 11, 0.7);
+  --text-tertiary: rgba(10, 10, 11, 0.5);
+  --text-muted: rgba(10, 10, 11, 0.4);
+
+  --accent-primary: #FF2D55;
+  --accent-secondary: #E91E63;
+  --accent-lime: #7CB518;
+  --accent-on-accent: #FFFFFF;
+
+  --border-primary: rgba(0, 0, 0, 0.1);
+  --border-secondary: rgba(0, 0, 0, 0.05);
+
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.08);
+
+  --glow-color: rgba(124, 181, 24, 0.15);
+  --glow-strength: 0.15;
+
+  /* Gradient text colors - darker for light bg */
+  --gradient-lime-from: #5A9A0A;
+  --gradient-lime-to: #7CB518;
+  --gradient-pink-from: #E91E63;
+  --gradient-pink-to: #FF2D55;
+
+  /* Button colors */
+  --btn-primary-bg: #FF2D55;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #0A0A0B;
+  --btn-secondary-border: rgba(0, 0, 0, 0.2);
+}
+
+/* Lime Theme */
+[data-theme="lime"],
+.lime {
+  --bg-primary: #0A0A0B;
+  --bg-secondary: #0d1a0a;
+  --bg-tertiary: #131f10;
+  --bg-surface: #1a2a15;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-tertiary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  --accent-primary: #ACFF46;
+  --accent-secondary: #D4FF8A;
+  --accent-lime: #ACFF46;
+  --accent-on-accent: #0A0A0B;
+
+  --border-primary: rgba(172, 255, 70, 0.2);
+  --border-secondary: rgba(172, 255, 70, 0.1);
+
+  --glass-bg: rgba(172, 255, 70, 0.05);
+  --glass-border: rgba(172, 255, 70, 0.15);
+
+  --glow-color: rgba(172, 255, 70, 0.5);
+  --glow-strength: 0.5;
+
+  /* Gradient text colors */
+  --gradient-lime-from: #ACFF46;
+  --gradient-lime-to: #D4FF8A;
+  --gradient-pink-from: #ACFF46;
+  --gradient-pink-to: #D4FF8A;
+
+  /* Button colors */
+  --btn-primary-bg: #ACFF46;
+  --btn-primary-text: #0A0A0B;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #FFFFFF;
+  --btn-secondary-border: rgba(172, 255, 70, 0.3);
+}
+
+/* ============================================
+   Gradient Text Classes - MUST be defined here
+   ============================================ */
+.text-gradient-lime {
+  background: linear-gradient(135deg, var(--gradient-lime-from) 0%, var(--gradient-lime-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Solid fallback for older browsers */
+  color: var(--gradient-lime-from);
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, var(--gradient-pink-from) 0%, var(--gradient-pink-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--gradient-pink-from);
+}
+
+/* ============================================
+   Theme-aware utility classes
+   ============================================ */
+.bg-theme-primary { background-color: var(--bg-primary); }
+.bg-theme-secondary { background-color: var(--bg-secondary); }
+.bg-theme-tertiary { background-color: var(--bg-tertiary); }
+.bg-theme-surface { background-color: var(--bg-surface); }
+
+.text-theme-primary { color: var(--text-primary); }
+.text-theme-secondary { color: var(--text-secondary); }
+.text-theme-tertiary { color: var(--text-tertiary); }
+.text-theme-muted { color: var(--text-muted); }
+
+.accent-theme { color: var(--accent-primary); }
+.bg-accent-theme { background-color: var(--accent-primary); }
+
+.border-theme { border-color: var(--border-primary); }
+.border-theme-secondary { border-color: var(--border-secondary); }
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============================================
+   Theme transitions - 200ms as specified
+   ============================================ */
+html,
+body,
+.theme-transition,
+.theme-transition * {
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    fill 200ms ease-out,
+    stroke 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+/* Prevent transition on initial load */
+html.no-transitions,
+html.no-transitions * {
+  transition: none !important;
+}
+
+/* ============================================
+   Override hardcoded colors for themes
+   ============================================ */
+
+/* Body and page backgrounds */
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Fix white text in light theme */
+[data-theme="light"] .text-white {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .text-white\/90,
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-white\/70,
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/40,
+[data-theme="light"] .text-white\/30 {
+  color: var(--text-secondary);
+}
+
+/* Fix dark backgrounds in light theme */
+[data-theme="light"] .bg-sonic-black,
+[data-theme="light"] .bg-sonic-dark {
+  background-color: var(--bg-primary);
+}
+
+[data-theme="light"] .bg-sonic-black\/80,
+[data-theme="light"] .bg-sonic-black\/95,
+[data-theme="light"] .bg-sonic-dark\/95 {
+  background-color: var(--bg-secondary);
+}
+
+/* Fix borders in light theme */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-white\/30 {
+  border-color: var(--border-primary);
+}
+
+/* Fix glows in light theme - much softer */
+[data-theme="light"] .shadow-glow,
+[data-theme="light"] .shadow-glow-sm,
+[data-theme="light"] .shadow-glow-lg,
+[data-theme="light"] .shadow-glow-xl {
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* Selection colors per theme */
+::selection {
+  background-color: rgba(172, 255, 70, 0.3);
+  color: var(--text-primary);
+}
+
+[data-theme="light"]::selection {
+  background-color: rgba(255, 45, 85, 0.2);
+  color: var(--text-primary);
+}
+
+[data-theme="lime"]::selection {
+  background-color: rgba(172, 255, 70, 0.4);
+  color: var(--text-primary);
+}

@@ -1,13 +1,20 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { LoadingProvider } from '@/components/providers/LoadingProvider';
+import { MagneticCursor } from '@/components/ui/MagneticCursor';
+import { TransitionCurtain } from '@/components/transitions/TransitionCurtain';
 
 interface ProvidersProps {
   children: ReactNode;
 }
 
 export function Providers({ children }: ProvidersProps) {
-  // Add any providers here (e.g., QueryClientProvider, ThemeProvider)
-  // Zustand doesn't need a provider as it uses hooks directly
-  return <>{children}</>;
+  return (
+    <LoadingProvider>
+      <MagneticCursor />
+      <TransitionCurtain />
+      {children}
+    </LoadingProvider>
+  );
 }

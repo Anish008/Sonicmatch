@@ -50,9 +50,17 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between mt-12 pt-8 border-t border-white/5">
-          <p className="text-sm text-white/30">
-            © 2024 SonicMatch. All rights reserved.
-          </p>
+          <div className="text-sm text-white/30 space-y-1">
+            <p>© 2024 SonicMatch. All rights reserved.</p>
+            <p>
+              3D model:{' '}
+              <a href="https://sketchfab.com/3d-models/airpods-pro-free-b65dd41a7a0b4c89b4e9a39ef65f6494" className="underline hover:text-white/50" target="_blank" rel="noopener noreferrer">&quot;AirPods Pro&quot;</a>
+              {' '}by{' '}
+              <a href="https://sketchfab.com/JedTheSculptor" className="underline hover:text-white/50" target="_blank" rel="noopener noreferrer">Jed Falcone</a>
+              , <a href="https://creativecommons.org/licenses/by/4.0/" className="underline hover:text-white/50" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              , modified
+            </p>
+          </div>
           <div className="flex items-center gap-4 mt-4 md:mt-0">
             <SocialLink href="#" label="Twitter">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
