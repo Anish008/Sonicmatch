@@ -214,13 +214,35 @@ function calculateAudioProfileSimilarity(profile1: AudioProfile, profile2: Audio
   return Math.max(0, Math.min(1, similarity));
 }
 
+// Map user-facing use cases to headphone data use cases
+function mapUseCase(useCase: string): string {
+  const mapping: Record<string, string> = {
+    travel: 'casual',      // Travel needs portable, often wants ANC
+    office: 'casual',      // Office is everyday use
+    audiophile: 'studio',  // Audiophile = critical listening
+  };
+  return mapping[useCase.toLowerCase()] || useCase.toLowerCase();
+}
+
 function calculateUseCaseScore(headphone: HeadphoneData, preferences: UserPreferences): number {
-  const primaryMatch = headphone.use_case.toLowerCase() === preferences.primaryUseCase.toLowerCase() ? 1 : 0;
+  const mappedPrimary = mapUseCase(preferences.primaryUseCase);
+  const headphoneUseCase = headphone.use_case.toLowerCase();
+
+  const primaryMatch = headphoneUseCase === mappedPrimary ? 1 : 0;
+
+  // Bonus for ANC if travel or office
+  let ancBonus = 0;
+  if (['travel', 'office'].includes(preferences.primaryUseCase.toLowerCase())) {
+    if (headphone.noise_cancellation === 'Yes') {
+      ancBonus = 0.2;
+    }
+  }
+
   const secondaryMatches = preferences.secondaryUseCases.filter(
-    uc => headphone.use_case.toLowerCase() === uc.toLowerCase()
+    uc => headphoneUseCase === mapUseCase(uc)
   ).length;
 
-  return primaryMatch * 0.7 + (secondaryMatches > 0 ? 0.3 : 0);
+  return Math.min(1, primaryMatch * 0.7 + (secondaryMatches > 0 ? 0.3 : 0) + ancBonus);
 }
 
 function calculateBudgetScore(price: number, min: number, max: number): number {
@@ -365,12 +387,20 @@ function generateCons(headphone: HeadphoneData, preferences: UserPreferences): s
   return cons;
 }
 
+function formatGenre(genre: string): string {
+  // Convert snake_case to Title-Case (e.g., hip_hop -> Hip-Hop)
+  return genre.split('_').map(word =>
+    word.charAt(0).toUpperCase() + word.slice(1)
+  ).join('-');
+}
+
 function generateExplanation(
   headphone: HeadphoneData,
   preferences: UserPreferences,
   scores: any
 ): string {
-  return `This headphone scores ${scores.overall.toFixed(0)}% overall match based on your ${preferences.genres.join(', ')} preferences and ${preferences.primaryUseCase} use case. The ${headphone.sound_profile.toLowerCase()} sound signature aligns well with your listening profile.`;
+  const genreList = preferences.genres.map(formatGenre).join(', ');
+  return `This headphone scores ${(scores.overall * 100).toFixed(0)}% overall match based on your ${genreList} preferences and ${preferences.primaryUseCase} use case. The ${headphone.sound_profile.toLowerCase()} sound signature aligns well with your listening profile.`;
 }
 
 function generateMatchHighlights(
@@ -380,11 +410,11 @@ function generateMatchHighlights(
 ): string[] {
   const highlights: string[] = [];
 
-  if (scores.soundProfile > 80) {
-    highlights.push(`${scores.soundProfile.toFixed(0)}% sound profile match`);
+  if (scores.soundProfile > 0.8) {
+    highlights.push(`${(scores.soundProfile * 100).toFixed(0)}% sound profile match`);
   }
 
-  if (scores.useCase > 80) {
+  if (scores.useCase > 0.8) {
     highlights.push(`Perfect for ${preferences.primaryUseCase}`);
   }
 
@@ -392,7 +422,7 @@ function generateMatchHighlights(
     highlights.push(`${headphone.user_rating} star rating`);
   }
 
-  if (scores.budget > 90) {
+  if (scores.budget > 0.9) {
     highlights.push('Excellent value');
   }
 

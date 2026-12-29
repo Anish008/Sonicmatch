@@ -115,9 +115,7 @@ export function AdvancedHero() {
                   {"Find Your "}
                 </SplitText>
                 <span data-reveal-text="lime" style={{ paddingBottom: '0.1em' }}>
-                  <SplitText trigger="instant" delay={0.5} stagger={0.04}>
-                    Perfect Sound
-                  </SplitText>
+                  Perfect Sound
                 </span>
               </>
             )}

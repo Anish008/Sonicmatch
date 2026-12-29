@@ -169,8 +169,8 @@ function OverEarSVG({ accent, accentDark, bassScale = 1, hasANC }: SVGProps) {
       </g>
 
       {/* Arms connecting headband to cups */}
-      <line x1="50" y1="70" x2="50" y2="68 + cupH/2" stroke="var(--text-secondary)" strokeWidth="4" />
-      <line x1="150" y1="70" x2="150" y2="68 + cupH/2" stroke="var(--text-secondary)" strokeWidth="4" />
+      <line x1="50" y1="70" x2="50" y2={95 - cupH/2} stroke="var(--text-secondary)" strokeWidth="4" />
+      <line x1="150" y1="70" x2="150" y2={95 - cupH/2} stroke="var(--text-secondary)" strokeWidth="4" />
     </g>
   );
 }

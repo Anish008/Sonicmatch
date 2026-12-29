@@ -19,7 +19,7 @@ const categories = [
   { key: 'bass', label: 'Bass', angle: -90 },
   { key: 'mids', label: 'Mids', angle: -18 },
   { key: 'treble', label: 'Treble', angle: 54 },
-  { key: 'soundstage', label: 'Stage', angle: 126 },
+  { key: 'soundstage', label: 'Soundstage', angle: 126 },
   { key: 'detail', label: 'Detail', angle: 198 },
 ] as const;
 
@@ -29,9 +29,9 @@ export function SoundProfileChart({
   showLabels = true 
 }: SoundProfileChartProps) {
   const dimensions = {
-    sm: { width: 120, height: 120, padding: 20 },
-    md: { width: 200, height: 200, padding: 30 },
-    lg: { width: 300, height: 300, padding: 40 },
+    sm: { width: 140, height: 140, padding: 30 },
+    md: { width: 220, height: 220, padding: 40 },
+    lg: { width: 320, height: 320, padding: 50 },
   };
 
   const { width, height, padding } = dimensions[size];

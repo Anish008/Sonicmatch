@@ -14,11 +14,13 @@ export const useThemeStore = create<ThemeState>()(
     (set, get) => ({
       theme: 'dark',
       setTheme: (theme) => {
+        const oldTheme = get().theme;
         set({ theme });
-        // Update document class and data attribute
+        // Update document class and data attribute, preserving font classes
         if (typeof document !== 'undefined') {
           document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.className = theme;
+          document.documentElement.classList.remove(oldTheme);
+          document.documentElement.classList.add(theme);
         }
       },
       toggleTheme: () => {
@@ -31,10 +33,12 @@ export const useThemeStore = create<ThemeState>()(
     {
       name: 'sonic-theme-storage',
       onRehydrateStorage: () => (state) => {
-        // Apply theme on rehydration
+        // Apply theme on rehydration, preserving font classes
         if (state && typeof document !== 'undefined') {
           document.documentElement.setAttribute('data-theme', state.theme);
-          document.documentElement.className = state.theme;
+          // Remove any existing theme classes and add the current one
+          document.documentElement.classList.remove('dark', 'light', 'lime');
+          document.documentElement.classList.add(state.theme);
         }
       },
     }

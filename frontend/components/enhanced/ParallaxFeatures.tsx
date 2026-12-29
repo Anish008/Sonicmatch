@@ -17,8 +17,8 @@ const features = [
   },
   {
     icon: '📊',
-    title: 'Real Review Citations',
-    description: 'Every recommendation is backed by citations from expert reviews and user feedback, so you know exactly why we suggest each option.',
+    title: 'Data-Driven Matching',
+    description: 'Every recommendation is backed by detailed scoring across sound profile, use case, features, and budget fit.',
   },
   {
     icon: '⚡',

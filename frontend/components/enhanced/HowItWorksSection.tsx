@@ -18,13 +18,13 @@ const steps = [
   {
     number: '02',
     title: 'AI Analysis',
-    description: 'Our advanced RAG system analyzes thousands of headphone reviews and specs to find your perfect match.',
+    description: 'Our matching algorithm scores headphones across sound profile, use case, features, and budget to find your perfect match.',
     icon: '🤖',
   },
   {
     number: '03',
     title: 'Get Recommendations',
-    description: 'Receive personalized headphone suggestions with evidence-backed explanations and review citations.',
+    description: 'Receive personalized headphone suggestions with detailed match scores and explanations.',
     icon: '✨',
   },
 ];

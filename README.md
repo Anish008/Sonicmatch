@@ -2,7 +2,11 @@
 
 AI-powered headphone recommendations based on your music taste and listening preferences.
 
-<!-- Demo preview and live link go here -->
+<p align="center">
+  <a href="docs/sonicmatch-demo.mp4">
+    <img src="docs/sonicmatch-demo.gif" alt="SonicMatch demo showing the preference wizard, AI matching, and results page" width="100%">
+  </a>
+</p>
 
 ## Overview
 
