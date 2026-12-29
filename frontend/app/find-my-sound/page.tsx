@@ -215,7 +215,7 @@ export default function FindMySoundPage() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            Find Your <span className="text-gradient-pink">Sound</span>
+            Find Your <span data-reveal-text="pink" style={{ paddingBottom: '0.05em' }}>Sound</span>
           </motion.h1>
           <motion.p
             className="text-white/60"

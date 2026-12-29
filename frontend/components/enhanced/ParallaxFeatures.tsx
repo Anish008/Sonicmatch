@@ -64,7 +64,7 @@ export function ParallaxFeatures() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="font-display text-fluid-7xl font-bold text-theme-primary mb-6 text-balance">
-              Sound, <span className="text-gradient-lime">Personalized</span>
+              Sound, <span data-reveal-text="lime" style={{ paddingBottom: '0.05em' }}>Personalized</span>
             </h2>
             <p className="text-fluid-xl text-theme-secondary max-w-2xl mx-auto text-balance">
               Our AI analyzes your music taste across dozens of dimensions to find

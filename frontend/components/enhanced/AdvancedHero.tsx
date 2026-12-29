@@ -112,31 +112,16 @@ export function AdvancedHero() {
             {isLoaded && (
               <>
                 <SplitText trigger="instant" delay={0.3} stagger={0.04}>
-                  Find Your Perfect Sound
+                  {"Find Your "}
                 </SplitText>
+                <span data-reveal-text="lime" style={{ paddingBottom: '0.1em' }}>
+                  <SplitText trigger="instant" delay={0.5} stagger={0.04}>
+                    Perfect Sound
+                  </SplitText>
+                </span>
               </>
             )}
           </h1>
-
-          {/* Gradient accent on "Perfect Sound" - positioned over last two words */}
-          <div
-            className="absolute inset-0 font-display font-bold tracking-tight leading-[0.95] pointer-events-none"
-            style={{
-              fontSize: 'clamp(2.5rem, min(8vw, 12vh), 7rem)',
-            }}
-            aria-hidden="true"
-          >
-            {isLoaded && (
-              <span className="invisible">Find Your </span>
-            )}
-            {isLoaded && (
-              <span className="text-gradient-lime">
-                <SplitText trigger="instant" delay={0.5} stagger={0.04}>
-                  Perfect Sound
-                </SplitText>
-              </span>
-            )}
-          </div>
         </div>
 
         {/* Subtitle */}

@@ -61,7 +61,7 @@ export default function EnhancedLandingPage() {
                 transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
               >
                 <h2 className="font-display text-fluid-6xl font-bold text-theme-primary mb-6 text-balance">
-                  Ready to find your <span className="text-gradient-lime">perfect sound?</span>
+                  Ready to find your <span data-reveal-text="lime" style={{ paddingBottom: '0.05em' }}>perfect sound?</span>
                 </h2>
                 <p className="text-fluid-lg text-theme-secondary mb-10 max-w-xl mx-auto text-balance">
                   Take our quick sound profile quiz and discover headphones matched to your

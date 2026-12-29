@@ -6,10 +6,12 @@ import { useEffect, useRef } from 'react';
 const DOT = 6; // px
 const RING = 32; // px, normal size
 const RING_REVEAL = 64; // px, over a reveal button
+const RING_TEXT = 90; // px, over coloured text
 const FOLLOW = 0.28; // 0-1, higher = ring follows more tightly
 
 /**
- * Dot + ring cursor. Over any element with [data-reveal] it writes the ring's
+ * Dot + ring cursor. Over any element with [data-reveal] (buttons)
+ * or [data-reveal-text] (coloured text) it writes the ring's
  * exact position and radius to that element, which reveals its second colour
  * only inside the ring. Styles are in sonic-cursor.css.
  */
@@ -41,14 +43,16 @@ export default function SonicCursor() {
       const dt = Math.min((now - last) / 16.67, 3);
       last = now;
       const under = document.elementFromPoint(x, y);
-      const target = under?.closest<HTMLElement>('[data-reveal]') ?? null;
+      const target = under?.closest<HTMLElement>('[data-reveal], [data-reveal-text]') ?? null;
       const text = under?.closest('input:not([type=range]), textarea, [contenteditable=true]');
       root.classList.toggle('sonic-cursor-text', !!text);
-      root.classList.toggle('sonic-cursor-reveal', !!target);
+      const onText = !!target?.hasAttribute('data-reveal-text');
+      root.classList.toggle('sonic-cursor-reveal', !!target && !onText);
+      root.classList.toggle('sonic-cursor-reveal-text', onText);
       if (target) active.add(target);
 
       const k = 1 - Math.pow(1 - FOLLOW, dt);
-      const goal = target ? RING_REVEAL : RING;
+      const goal = onText ? RING_TEXT : target ? RING_REVEAL : RING;
       rx += (x - rx) * k;
       ry += (y - ry) * k;
       size += (goal - size) * k;
@@ -107,7 +111,7 @@ export default function SonicCursor() {
       window.removeEventListener('scroll', wake, { capture: true });
       root.removeEventListener('pointerleave', leave);
       leave();
-      root.classList.remove('sonic-cursor-text', 'sonic-cursor-reveal');
+      root.classList.remove('sonic-cursor-text', 'sonic-cursor-reveal', 'sonic-cursor-reveal-text');
     };
   }, []);
 

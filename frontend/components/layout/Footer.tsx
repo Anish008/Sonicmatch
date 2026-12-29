@@ -20,7 +20,7 @@ export function Footer() {
                 </svg>
               </div>
               <span className="font-display text-xl font-bold text-white">
-                Sonic<span className="text-sonic-pink">Match</span>
+                Sonic<span data-reveal-text="pink" style={{ paddingBottom: '0.1em' }}>Match</span>
               </span>
             </Link>
             <p className="text-white/40 max-w-sm leading-relaxed">

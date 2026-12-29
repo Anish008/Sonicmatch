@@ -2,7 +2,6 @@
   --sonic-lime: #ACFF46;
   --sonic-pink: #FF2D55;
   --sonic-ink: #0A0A0B;
-  --cursor-color: var(--sonic-lime);
 }
 
 /* Cursor */
@@ -57,3 +56,33 @@
 }
 [data-reveal='lime'] > .reveal-layer { background: var(--sonic-pink); }
 [data-reveal='pink'] > .reveal-layer { background: var(--sonic-lime); }
+
+/* Coloured text: the ring stays visible, the dot hides */
+.sonic-cursor-reveal-text .sonic-cursor-dot { opacity: 0; }
+
+/* One element, no duplicated label. The circle is painted over the gradient,
+   and both are clipped to the letters. */
+[data-reveal-text] {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image:
+    radial-gradient(
+      circle at var(--reveal-x, 50%) var(--reveal-y, 50%),
+      var(--reveal-color) calc(var(--reveal-r, 0px) - 0.5px),
+      transparent var(--reveal-r, 0px)
+    ),
+    var(--text-fill);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-reveal-text='lime'] {
+  --text-fill: linear-gradient(135deg, #ACFF46, #7FFF00);
+  --reveal-color: var(--sonic-pink);
+}
+[data-reveal-text='pink'] {
+  --text-fill: linear-gradient(135deg, #FF2D55, #FF6B8A);
+  --reveal-color: var(--sonic-lime);
+}

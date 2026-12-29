@@ -10,6 +10,7 @@ import { Navigation } from '@/components/layout/Navigation';
 import { HeadphoneData } from '@/types/data';
 import { useHydration } from '@/hooks/useHydration';
 import { getHeadphoneImageUrl } from '@/lib/headphoneImages';
+import { RevealLayer } from '@/components/RevealLayer';
 
 export default function ComparePage() {
   const router = useRouter();
@@ -77,8 +78,9 @@ export default function ComparePage() {
             </p>
             <div className="flex gap-4 justify-center">
               <Link href="/browse">
-                <button className="px-6 py-3 rounded-xl bg-sonic-pink text-white font-medium">
+                <button data-reveal="pink" className="relative px-6 py-3 rounded-xl bg-sonic-pink text-white font-medium">
                   Browse Headphones
+                  <RevealLayer>Browse Headphones</RevealLayer>
                 </button>
               </Link>
               <Link href="/results">

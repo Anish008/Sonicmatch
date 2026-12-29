@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { RevealLayer } from '@/components/RevealLayer';
 
 interface NavigationProps {
   minimal?: boolean;
@@ -55,7 +56,7 @@ export function Navigation({ minimal = false }: NavigationProps) {
               </svg>
             </motion.div>
             <span className="font-display text-xl font-bold text-theme-primary">
-              Sonic<span className="accent-theme">Match</span>
+              Sonic<span data-reveal-text="pink" style={{ paddingBottom: '0.1em' }}>Match</span>
             </span>
           </Link>
 
@@ -79,7 +80,8 @@ export function Navigation({ minimal = false }: NavigationProps) {
             {!minimal && (
               <Link href="/find-my-sound">
                 <motion.div
-                  className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm"
+                  data-reveal="lime"
+                  className="hidden sm:flex relative items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm"
                   style={{
                     backgroundColor: 'var(--btn-primary-bg)',
                     color: 'var(--btn-primary-text)',
@@ -88,6 +90,7 @@ export function Navigation({ minimal = false }: NavigationProps) {
                   whileTap={{ scale: 0.98 }}
                 >
                   Find My Sound
+                  <RevealLayer>Find My Sound</RevealLayer>
                 </motion.div>
               </Link>
             )}

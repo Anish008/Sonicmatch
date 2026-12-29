@@ -72,7 +72,7 @@ export function HowItWorksSection() {
       <div className="max-w-7xl mx-auto">
         <ScrollReveal className="text-center mb-24">
           <h2 className="font-display text-fluid-7xl font-bold text-white mb-6 text-balance">
-            How It <span className="text-gradient-pink">Works</span>
+            How It <span data-reveal-text="pink" style={{ paddingBottom: '0.05em' }}>Works</span>
           </h2>
           <p className="text-fluid-xl text-white/60 max-w-2xl mx-auto text-balance">
             Three simple steps to finding your perfect sound

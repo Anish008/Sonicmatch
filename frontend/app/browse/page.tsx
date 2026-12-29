@@ -9,6 +9,7 @@ import { HeadphoneCard } from '@/components/browse/HeadphoneCard';
 import { HeadphoneDetails } from '@/components/browse/HeadphoneDetails';
 import { CompareBar } from '@/components/browse/CompareBar';
 import { useHydration } from '@/hooks/useHydration';
+import { RevealLayer } from '@/components/RevealLayer';
 
 export default function BrowsePage() {
   const isHydrated = useHydration();
@@ -123,7 +124,7 @@ export default function BrowsePage() {
             className="text-center mb-12"
           >
             <h1 className="font-display text-5xl md:text-6xl font-bold text-white mb-4">
-              Browse All <span className="text-gradient-pink">Headphones</span>
+              Browse All <span data-reveal-text="pink" style={{ paddingBottom: '0.05em' }}>Headphones</span>
             </h1>
             <p className="text-xl text-white/60 max-w-2xl mx-auto">
               Explore our entire collection of {headphones.length} headphones
@@ -186,9 +187,11 @@ export default function BrowsePage() {
                   setSelectedUseCases([]);
                   setSelectedSoundProfiles([]);
                 }}
-                className="mt-6 px-6 py-3 rounded-xl bg-sonic-pink text-white font-medium hover:bg-sonic-red transition-colors"
+                data-reveal="pink"
+                className="relative mt-6 px-6 py-3 rounded-xl bg-sonic-pink text-white font-medium"
               >
                 Clear Filters
+                <RevealLayer>Clear Filters</RevealLayer>
               </button>
             </motion.div>
           )}
