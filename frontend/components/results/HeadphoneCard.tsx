@@ -49,10 +49,11 @@ export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = fa
   return (
     <motion.div
       layout
+      data-cursor="sound"
       className={`
         relative overflow-hidden rounded-2xl
-        ${isTopPick 
-          ? 'bg-gradient-to-br from-sonic-pink/10 to-transparent ring-2 ring-sonic-pink/30' 
+        ${isTopPick
+          ? 'bg-gradient-to-br from-sonic-pink/10 to-transparent ring-2 ring-sonic-pink/30'
           : 'bg-white/[0.03] ring-1 ring-white/10 hover:ring-white/20'
         }
         transition-all duration-300

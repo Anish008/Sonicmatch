@@ -1,8 +1,8 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, HTMLAttributes } from 'react';
 
-interface GlassCardProps {
+interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   className?: string;
   as?: 'div' | 'article' | 'section';
@@ -13,9 +13,9 @@ interface GlassCardProps {
  * NEVER animate opacity or filter on this component or its parents.
  * Animate only the children inside.
  */
-export function GlassCard({ children, className = '', as: Tag = 'div' }: GlassCardProps) {
+export function GlassCard({ children, className = '', as: Tag = 'div', ...props }: GlassCardProps) {
   return (
-    <Tag className={`glass-card ${className}`}>
+    <Tag className={`glass-card ${className}`} {...props}>
       {children}
     </Tag>
   );

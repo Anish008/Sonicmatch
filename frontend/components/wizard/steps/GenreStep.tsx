@@ -161,6 +161,7 @@ export function GenreStep() {
               key={genre.id}
               variants={itemVariants}
               onClick={() => toggleGenre(genre.id)}
+              data-cursor="sound"
               className={`
                 group relative p-5 rounded-2xl text-left
                 transition-all duration-300 overflow-hidden

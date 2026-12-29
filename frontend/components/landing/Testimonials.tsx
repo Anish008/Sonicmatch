@@ -59,7 +59,7 @@ export function Testimonials() {
       {/* Cards - glass always visible, content animates */}
       <div className="grid md:grid-cols-3 gap-6">
         {EXAMPLES.map((example, index) => (
-          <GlassCard key={example.taste} className="p-6 rounded-2xl">
+          <GlassCard key={example.taste} className="p-6 rounded-2xl" data-cursor="sound">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}

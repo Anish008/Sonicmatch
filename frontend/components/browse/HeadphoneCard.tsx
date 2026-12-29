@@ -57,6 +57,7 @@ export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps)
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       className="group relative cursor-pointer"
+      data-cursor="sound"
     >
       <motion.div
         className="relative bg-white/[0.03] backdrop-blur-sm rounded-2xl border border-white/10
