@@ -8,7 +8,6 @@ import {
   getAudioProfileFromGenres,
   getHeadphoneAudioProfile,
 } from './dataService';
-import { getHeadphoneImageUrl } from './headphoneImages';
 
 // ============================================
 // Matching Algorithm
@@ -59,9 +58,7 @@ export async function findHeadphoneMatches(
       hasAnc: item.headphone.noise_cancellation === 'Yes',
       priceUsd: item.headphone.price,
       priceTier: getPriceTier(item.headphone.price),
-      imageUrl: (item.headphone.image_url && !item.headphone.image_url.includes('rtings.com'))
-        ? item.headphone.image_url
-        : getHeadphoneImageUrl(item.headphone.brand, item.headphone.model, item.headphone.type),
+      imageUrl: '', // SVG illustrations used instead
       soundSignature: item.headphone.sound_profile,
       description: generateDescription(item.headphone, preferences),
       keyFeatures: generateKeyFeatures(item.headphone),

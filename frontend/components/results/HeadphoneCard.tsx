@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, memo, useMemo, useCallback } from 'react';
-import Image from 'next/image';
+import { useState, memo, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { HeadphoneMatch } from '@/stores';
-import { getHeadphoneImageUrl, getHeadphoneSearchUrl } from '@/lib/headphoneImages';
+import { HeadphoneImage } from '@/components/HeadphoneImage';
 import { Citations } from './Citations';
 
 interface HeadphoneCardProps {
@@ -16,8 +15,6 @@ interface HeadphoneCardProps {
 
 export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = false, isInCompare = false, onCompareToggle }: HeadphoneCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [imageError, setImageError] = useState(false);
-  const [isImageHovered, setIsImageHovered] = useState(false);
   const { headphone, scores, explanation, matchHighlights, personalizedPros, personalizedCons, citations } = match;
 
   const overallScore = useMemo(() => Math.round(scores.overall * 100), [scores.overall]);
@@ -25,26 +22,13 @@ export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = fa
   // Map headphoneType to display type
   const displayType = useMemo(() => {
     const typeMap: Record<string, string> = {
-      'over_ear': 'over-ear',
-      'on_ear': 'on-ear',
-      'in_ear': 'in-ear',
-      'earbuds': 'earbuds',
+      'over_ear': 'Over-ear',
+      'on_ear': 'On-ear',
+      'in_ear': 'In-ear',
+      'earbuds': 'Earbuds',
     };
-    return typeMap[headphone.headphoneType] || 'over-ear';
+    return typeMap[headphone.headphoneType] || 'Over-ear';
   }, [headphone.headphoneType]);
-
-  // Use imageUrl from headphone data if available, skip broken rtings.com URLs
-  const primaryImage = useMemo(() =>
-    (headphone.imageUrl &&
-      headphone.imageUrl.startsWith('http') &&
-      !headphone.imageUrl.includes('rtings.com'))
-      ? headphone.imageUrl
-      : getHeadphoneImageUrl(headphone.brand, headphone.model, displayType)
-  , [headphone.imageUrl, headphone.brand, headphone.model, displayType]);
-
-  const searchUrl = useMemo(() =>
-    getHeadphoneSearchUrl(headphone.brand, headphone.model)
-  , [headphone.brand, headphone.model]);
 
   return (
     <motion.div
@@ -75,45 +59,18 @@ export const HeadphoneCard = memo(function HeadphoneCard({ match, isTopPick = fa
           {/* Product image */}
           <div
             className={`
-              flex-shrink-0 rounded-xl overflow-hidden bg-white/5 relative group/img
+              flex-shrink-0 rounded-xl overflow-hidden bg-white/5
               ${isTopPick ? 'w-40 h-40' : 'w-28 h-28'}
             `}
-            onMouseEnter={() => setIsImageHovered(true)}
-            onMouseLeave={() => setIsImageHovered(false)}
           >
-            {!imageError ? (
-              <Image
-                src={primaryImage}
-                alt={`${headphone.brand} ${headphone.model}`}
-                fill
-                className="object-cover transition-transform duration-300 group-hover/img:scale-105"
-                sizes={isTopPick ? '160px' : '112px'}
-                onError={() => setImageError(true)}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-4xl">
-                🎧
-              </div>
-            )}
-
-            {/* View More Images overlay */}
-            <a
-              href={searchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className={`absolute inset-0 flex items-center justify-center bg-black/60 transition-opacity duration-200 ${isImageHovered ? 'opacity-100' : 'opacity-0'}`}
-            >
-              <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-white/10 backdrop-blur-sm
-                            border border-white/20 text-white text-xs font-medium">
-                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-                More
-              </div>
-            </a>
+            <HeadphoneImage
+              brand={headphone.brand}
+              model={headphone.model}
+              type={displayType}
+              hasANC={headphone.hasAnc}
+              size={isTopPick ? 'lg' : 'md'}
+              className="w-full h-full"
+            />
           </div>
 
           {/* Product info */}

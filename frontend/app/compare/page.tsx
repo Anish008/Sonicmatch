@@ -3,13 +3,12 @@
 import { useMemo, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRecommendationsStore, selectCompareItems } from '@/stores';
 import { Navigation } from '@/components/layout/Navigation';
 import { HeadphoneData } from '@/types/data';
 import { useHydration } from '@/hooks/useHydration';
-import { getHeadphoneImageUrl } from '@/lib/headphoneImages';
+import { HeadphoneImage } from '@/components/HeadphoneImage';
 import { RevealLayer } from '@/components/RevealLayer';
 
 export default function ComparePage() {
@@ -144,13 +143,8 @@ export default function ComparePage() {
                     const brand = hp.brand;
                     const model = hp.model;
                     const rating = hp.user_rating || hp.userRating || 0;
-                    const hpType = hp.type || hp.headphoneType || 'over-ear';
-
-                    // Get image URL from various possible sources, skip broken rtings.com URLs
-                    const rawImageUrl = hp.image_url || hp.imageUrl;
-                    const imageUrl = (rawImageUrl && !rawImageUrl.includes('rtings.com'))
-                      ? rawImageUrl
-                      : getHeadphoneImageUrl(brand, model, hpType);
+                    const hpType = hp.type || hp.headphoneType || 'Over-ear';
+                    const hasANC = hp.noise_cancellation === 'Yes' || hp.hasAnc;
 
                     return (
                       <th key={hpId} className="p-4 min-w-[200px]">
@@ -164,17 +158,15 @@ export default function ComparePage() {
                             </svg>
                           </button>
 
-                          <div className="w-20 h-20 mx-auto mb-3 rounded-xl bg-white/10 overflow-hidden relative">
-                            <Image
-                              src={imageUrl}
-                              alt={`${brand} ${model}`}
-                              fill
-                              className="object-cover"
-                              sizes="80px"
-                              onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.style.display = 'none';
-                              }}
+                          <div className="w-20 h-20 mx-auto mb-3">
+                            <HeadphoneImage
+                              headphoneId={hp.headphone_id}
+                              brand={brand}
+                              model={model}
+                              type={hpType}
+                              hasANC={hasANC}
+                              size="sm"
+                              className="w-full h-full"
                             />
                           </div>
                           <div className="text-xs text-white/40 mb-1">{brand}</div>

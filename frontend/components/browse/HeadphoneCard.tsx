@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { HeadphoneData, SOUND_PROFILE_MAP } from '@/types/data';
 import { useRecommendationsStore } from '@/stores';
-import { getHeadphoneImageUrl, getHeadphoneSearchUrl } from '@/lib/headphoneImages';
+import { HeadphoneImage } from '@/components/HeadphoneImage';
 
 interface HeadphoneCardProps {
   headphone: HeadphoneData;
@@ -15,20 +14,9 @@ interface HeadphoneCardProps {
 
 export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [imageError, setImageError] = useState(false);
   const { compareList, addToCompare, removeFromCompare } = useRecommendationsStore();
 
   const isInCompareList = compareList.includes(headphone.headphone_id.toString());
-
-  // Use fallback images - CSV rtings.com URLs are broken
-  // Skip rtings.com URLs as they return 404
-  const csvImageUrl = headphone.image_url &&
-    headphone.image_url.startsWith('http') &&
-    !headphone.image_url.includes('rtings.com')
-    ? headphone.image_url
-    : null;
-  const primaryImage = csvImageUrl || getHeadphoneImageUrl(headphone.brand, headphone.model, headphone.type);
-  const searchUrl = getHeadphoneSearchUrl(headphone.brand, headphone.model);
 
   // Calculate match score (mock for now - would come from AI in real app)
   const matchScore = Math.min(100, Math.round(headphone.user_rating * 20 + Math.random() * 10));
@@ -71,48 +59,22 @@ export function HeadphoneCard({ headphone, index, onClick }: HeadphoneCardProps)
       >
         {/* Image Section */}
         <div className="relative aspect-square bg-gradient-to-br from-white/5 to-white/[0.02] overflow-hidden">
-          {/* Headphone image */}
+          {/* Headphone illustration */}
           <motion.div
-            className="w-full h-full flex items-center justify-center relative group/img"
+            className="w-full h-full flex items-center justify-center p-4"
             animate={{ scale: isHovered ? 1.05 : 1 }}
             transition={{ duration: 0.3 }}
           >
-            {!imageError ? (
-              <Image
-                src={primaryImage}
-                alt={`${headphone.brand} ${headphone.model}`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                onError={() => setImageError(true)}
-              />
-            ) : (
-              <svg className="w-32 h-32 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5z" />
-                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z" />
-              </svg>
-            )}
-
-            {/* View More Images overlay */}
-            <a
-              href={searchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0
-                       group-hover/img:opacity-100 transition-opacity duration-200"
-            >
-              <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm
-                            border border-white/20 text-white text-sm font-medium">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-                View More Images
-              </div>
-            </a>
+            <HeadphoneImage
+              headphoneId={headphone.headphone_id}
+              brand={headphone.brand}
+              model={headphone.model}
+              type={headphone.type}
+              bassLevel={headphone.bass_level}
+              soundProfile={headphone.sound_profile}
+              hasANC={headphone.noise_cancellation === 'Yes'}
+              size="lg"
+            />
           </motion.div>
 
           {/* Match Score Badge */}

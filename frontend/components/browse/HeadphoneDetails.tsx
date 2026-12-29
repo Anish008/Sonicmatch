@@ -1,10 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HeadphoneData, SOUND_PROFILE_MAP } from '@/types/data';
-import { getHeadphoneImageUrl, getHeadphoneSearchUrl } from '@/lib/headphoneImages';
+import { HeadphoneImage } from '@/components/HeadphoneImage';
 
 interface HeadphoneDetailsProps {
   headphone: HeadphoneData | null;
@@ -12,16 +10,9 @@ interface HeadphoneDetailsProps {
 }
 
 export function HeadphoneDetails({ headphone, onClose }: HeadphoneDetailsProps) {
-  const [imageError, setImageError] = useState(false);
-
   if (!headphone) return null;
 
   const soundProfile = SOUND_PROFILE_MAP[headphone.sound_profile] || { bass: 0.5, mids: 0.5, treble: 0.5 };
-
-  // Use the CSV image_url if available, otherwise fall back to utility function
-  const csvImageUrl = headphone.image_url && headphone.image_url.startsWith('http') ? headphone.image_url : null;
-  const primaryImage = csvImageUrl || getHeadphoneImageUrl(headphone.brand, headphone.model, headphone.type);
-  const searchUrl = getHeadphoneSearchUrl(headphone.brand, headphone.model);
 
   return (
     <AnimatePresence>
@@ -64,44 +55,18 @@ export function HeadphoneDetails({ headphone, onClose }: HeadphoneDetailsProps) 
 
           <div className="p-6 space-y-8">
             {/* Image */}
-            <div className="aspect-square bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl overflow-hidden relative group">
-              {!imageError ? (
-                <Image
-                  src={primaryImage}
-                  alt={`${headphone.brand} ${headphone.model}`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <svg className="w-48 h-48 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5z" />
-                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z" />
-                  </svg>
-                </div>
-              )}
-
-              {/* View More Images overlay */}
-              <a
-                href={searchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-2xl
-                         opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-              >
-                <div className="flex items-center gap-3 px-6 py-3 rounded-xl bg-white/10 backdrop-blur-sm
-                              border border-white/20 text-white font-medium">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  View More Images
-                </div>
-              </a>
+            <div className="aspect-square bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl overflow-hidden flex items-center justify-center p-8">
+              <HeadphoneImage
+                headphoneId={headphone.headphone_id}
+                brand={headphone.brand}
+                model={headphone.model}
+                type={headphone.type}
+                bassLevel={headphone.bass_level}
+                soundProfile={headphone.sound_profile}
+                hasANC={headphone.noise_cancellation === 'Yes'}
+                size="lg"
+                className="w-full h-full max-w-xs"
+              />
             </div>
 
             {/* Price & Rating */}
