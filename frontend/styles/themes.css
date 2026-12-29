@@ -24,7 +24,7 @@
   --border-primary: rgba(255, 255, 255, 0.1);
   --border-secondary: rgba(255, 255, 255, 0.05);
 
-  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(20, 20, 22, 0.65);
   --glass-border: rgba(255, 255, 255, 0.1);
 
   --glow-color: rgba(172, 255, 70, 0.4);
@@ -65,7 +65,7 @@
   --border-primary: rgba(0, 0, 0, 0.1);
   --border-secondary: rgba(0, 0, 0, 0.05);
 
-  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.08);
 
   --glow-color: rgba(124, 181, 24, 0.15);
@@ -106,7 +106,7 @@
   --border-primary: rgba(172, 255, 70, 0.2);
   --border-secondary: rgba(172, 255, 70, 0.1);
 
-  --glass-bg: rgba(172, 255, 70, 0.05);
+  --glass-bg: rgba(15, 25, 12, 0.65);
   --glass-border: rgba(172, 255, 70, 0.15);
 
   --glow-color: rgba(172, 255, 70, 0.5);
@@ -168,8 +168,26 @@
 .glass {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* CTA glass card - always opaque enough to read over 3D scene */
+.glass-cta {
+  background: rgba(10, 10, 11, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+[data-theme="light"] .glass-cta {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="lime"] .glass-cta {
+  background: rgba(10, 10, 11, 0.7);
+  border: 1px solid rgba(172, 255, 70, 0.15);
 }
 
 /* ============================================

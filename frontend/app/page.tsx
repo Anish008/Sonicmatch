@@ -50,59 +50,58 @@ export default function EnhancedLandingPage() {
           </div>
         </section>
 
-        {/* Final CTA */}
+        {/* Final CTA - glass box always visible, content animates */}
         <section className="py-32 px-6">
-          <ScrollReveal y={100}>
-            <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="relative p-12 md:p-20 rounded-3xl overflow-hidden glass-cta">
               <motion.div
-                className="relative p-12 md:p-20 rounded-3xl overflow-hidden glass"
-                whileInView={{ scale: [0.95, 1] }}
-                viewport={{ once: true }}
+                className="relative z-10"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
               >
-                <div className="relative z-10">
-                  <h2 className="font-display text-fluid-6xl font-bold text-theme-primary mb-6 text-balance">
-                    Ready to find your <span className="text-gradient-lime">perfect sound?</span>
-                  </h2>
-                  <p className="text-fluid-lg text-theme-secondary mb-10 max-w-xl mx-auto text-balance">
-                    Join thousands of listeners who&apos;ve discovered their perfect headphones
-                    through SonicMatch.
-                  </p>
-                  <Link href="/wizard">
-                    <motion.button
-                      className="magnetic px-10 py-5 rounded-2xl font-semibold text-fluid-base"
-                      style={{
-                        backgroundColor: 'var(--btn-primary-bg)',
-                        color: 'var(--btn-primary-text)',
-                        boxShadow: '0 0 50px -15px var(--glow-color)',
-                      }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                    >
-                      <span className="flex items-center gap-3">
-                        Get Started - It&apos;s Free
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M5 12h14" />
-                          <path d="m12 5 7 7-7 7" />
-                        </svg>
-                      </span>
-                    </motion.button>
-                  </Link>
-                </div>
+                <h2 className="font-display text-fluid-6xl font-bold text-theme-primary mb-6 text-balance">
+                  Ready to find your <span className="text-gradient-lime">perfect sound?</span>
+                </h2>
+                <p className="text-fluid-lg text-theme-secondary mb-10 max-w-xl mx-auto text-balance">
+                  Join thousands of listeners who&apos;ve discovered their perfect headphones
+                  through SonicMatch.
+                </p>
+                <Link href="/wizard">
+                  <motion.button
+                    className="magnetic px-10 py-5 rounded-2xl font-semibold text-fluid-base"
+                    style={{
+                      backgroundColor: 'var(--btn-primary-bg)',
+                      color: 'var(--btn-primary-text)',
+                      boxShadow: '0 0 50px -15px var(--glow-color)',
+                    }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                  >
+                    <span className="flex items-center gap-3">
+                      Get Started - It&apos;s Free
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
+                  </motion.button>
+                </Link>
               </motion.div>
             </div>
-          </ScrollReveal>
+          </div>
         </section>
 
         <Footer />

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-sonic-black/50">
+    <footer className="border-t border-theme bg-theme-primary">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-4 gap-12">
           {/* Brand */}
