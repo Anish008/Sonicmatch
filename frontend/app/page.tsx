@@ -6,7 +6,7 @@ import { HowItWorksSection } from '@/components/enhanced/HowItWorksSection';
 import { Testimonials } from '@/components/landing/Testimonials';
 import { Footer } from '@/components/layout/Footer';
 import { Navigation } from '@/components/layout/Navigation';
-import { ScrollReveal } from '@/components/animations/ScrollReveal';
+import { GlassCard } from '@/components/ui/GlassCard';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { EarbudsScene } from '@/components/3d/EarbudsScene';
 import { motion } from 'framer-motion';
@@ -41,19 +41,17 @@ export default function EnhancedLandingPage() {
         {/* How It Works Section */}
         <HowItWorksSection />
 
-        {/* Testimonials */}
+        {/* Example Profiles */}
         <section className="py-32 px-6">
           <div className="max-w-7xl mx-auto">
-            <ScrollReveal>
-              <Testimonials />
-            </ScrollReveal>
+            <Testimonials />
           </div>
         </section>
 
         {/* Final CTA - glass box always visible, content animates */}
         <section className="py-32 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="relative p-12 md:p-20 rounded-3xl overflow-hidden glass-cta">
+            <GlassCard className="relative p-12 md:p-20 rounded-3xl overflow-hidden">
               <motion.div
                 className="relative z-10"
                 initial={{ opacity: 0, y: 40 }}
@@ -65,8 +63,8 @@ export default function EnhancedLandingPage() {
                   Ready to find your <span className="text-gradient-lime">perfect sound?</span>
                 </h2>
                 <p className="text-fluid-lg text-theme-secondary mb-10 max-w-xl mx-auto text-balance">
-                  Join thousands of listeners who&apos;ve discovered their perfect headphones
-                  through SonicMatch.
+                  Take our quick sound profile quiz and discover headphones matched to your
+                  music taste.
                 </p>
                 <Link href="/wizard">
                   <motion.button
@@ -100,7 +98,7 @@ export default function EnhancedLandingPage() {
                   </motion.button>
                 </Link>
               </motion.div>
-            </div>
+            </GlassCard>
           </div>
         </section>
 

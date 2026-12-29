@@ -36,6 +36,9 @@
   --gradient-pink-from: #FF2D55;
   --gradient-pink-to: #FF6B8A;
 
+  /* Heading backdrop for contrast over 3D scene */
+  --heading-backdrop: rgba(10, 10, 11, 0.85);
+
   /* Button colors - unified */
   --btn-primary-bg: #ACFF46;
   --btn-primary-text: #0A0A0B;
@@ -77,6 +80,9 @@
   --gradient-pink-from: #E91E63;
   --gradient-pink-to: #FF2D55;
 
+  /* Heading backdrop for contrast over 3D scene */
+  --heading-backdrop: rgba(250, 250, 250, 0.9);
+
   /* Button colors */
   --btn-primary-bg: #FF2D55;
   --btn-primary-text: #FFFFFF;
@@ -117,6 +123,9 @@
   --gradient-lime-to: #D4FF8A;
   --gradient-pink-from: #ACFF46;
   --gradient-pink-to: #D4FF8A;
+
+  /* Heading backdrop for contrast over 3D scene */
+  --heading-backdrop: rgba(10, 10, 11, 0.85);
 
   /* Button colors */
   --btn-primary-bg: #ACFF46;
@@ -172,7 +181,25 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* CTA glass card - always opaque enough to read over 3D scene */
+/* Glass card - 70% opaque, 16px blur, works over 3D backgrounds */
+.glass-card {
+  background: rgba(10, 10, 11, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+[data-theme="light"] .glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="lime"] .glass-card {
+  background: rgba(10, 10, 11, 0.7);
+  border: 1px solid rgba(172, 255, 70, 0.15);
+}
+
+/* Alias for backward compat */
 .glass-cta {
   background: rgba(10, 10, 11, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);

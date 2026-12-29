@@ -1,8 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ScrollReveal } from '@/components/animations/ScrollReveal';
 import { ParallaxSection } from '@/components/animations/ParallaxSection';
+import { GlassCard } from '@/components/ui/GlassCard';
 
 const features = [
   {
@@ -47,9 +47,17 @@ export function ParallaxFeatures() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Section header */}
-        <ScrollReveal className="text-center mb-20">
+        {/* Section header with gradient backdrop */}
+        <div className="relative text-center mb-20">
+          <div
+            className="absolute inset-0 -inset-x-20 -top-10 -bottom-6 pointer-events-none"
+            aria-hidden="true"
+            style={{
+              background: 'radial-gradient(ellipse 80% 100% at 50% 40%, var(--heading-backdrop) 0%, transparent 70%)',
+            }}
+          />
           <motion.div
+            className="relative z-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -63,49 +71,43 @@ export function ParallaxFeatures() {
               headphones that complement exactly how you listen.
             </p>
           </motion.div>
-        </ScrollReveal>
+        </div>
 
         {/* Feature grid - glass boxes always visible, content animates */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <div key={index} className="group">
+            <GlassCard key={index} className="group relative p-8 rounded-3xl overflow-hidden h-full">
+              {/* Hover glow effect */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%)' }}
+              />
+
+              {/* Animated content */}
               <motion.div
-                className="relative p-8 rounded-3xl overflow-hidden h-full glass"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
+                className="relative z-10"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.6, delay: index * 0.1, ease: [0.19, 1, 0.22, 1] }}
               >
-                {/* Hover glow effect */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{ background: 'linear-gradient(135deg, var(--glass-bg) 0%, transparent 100%)' }}
-                />
-
-                {/* Animated content */}
+                {/* Icon */}
                 <motion.div
-                  className="relative z-10"
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.6, delay: index * 0.1, ease: [0.19, 1, 0.22, 1] }}
+                  className="text-5xl mb-6"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 10 }}
                 >
-                  {/* Icon */}
-                  <motion.div
-                    className="text-5xl mb-6"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-                  >
-                    {feature.icon}
-                  </motion.div>
-
-                  <h3 className="font-display text-fluid-2xl font-bold text-theme-primary mb-4">
-                    {feature.title}
-                  </h3>
-                  <p className="text-fluid-base text-theme-secondary leading-relaxed">
-                    {feature.description}
-                  </p>
+                  {feature.icon}
                 </motion.div>
+
+                <h3 className="font-display text-fluid-2xl font-bold text-theme-primary mb-4">
+                  {feature.title}
+                </h3>
+                <p className="text-fluid-base text-theme-secondary leading-relaxed">
+                  {feature.description}
+                </p>
               </motion.div>
-            </div>
+            </GlassCard>
           ))}
         </div>
       </div>
